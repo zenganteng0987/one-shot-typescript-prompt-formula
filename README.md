@@ -18,9 +18,9 @@ This writes the formula as UTF-8 text to `/output/entry.txt` (the `/output` fold
 
 ## The formula in brief
 
-- **Role + parameters** — senior TS engineer; fill in app, user, features, stack, data, and acceptance-example placeholders.
+- **Role + parameters** — senior TS engineer; fill in app, user, features, stack, data, and acceptance-example placeholders. One shot means the agent states its assumptions and asks nothing, shipping the smallest build with no TODOs, mocks, or dead code.
 - **Strict typing, no escape hatches** — `strict` plus `noUncheckedIndexedAccess`; `any`, `as`, `ts-ignore`, non-null `!`, `eval`, and silent catches are banned; `unknown` is validated at boundaries, state is modeled as discriminated unions with exhaustive checks, and errors travel as `Result<T,E>` instead of throws across layers.
-- **Design + explicit error handling** — pure core, thin IO, smallest complete build, no unjustified dependency, secrets from env; failure modes are listed up front, with typed errors, a user message plus a logged cause, timeouts, retries only for idempotent operations, and fail-fast on bad config.
-- **Tests + non-negotiable gate** — unit, integration, and edge/empty/error/permission tests covering the acceptance examples, then lint, `tsc --noEmit`, tests, and production build must all be green; fix the root cause and rerun until green, never relax rules or tests.
-- **Verification + proof** — run the app through happy and error paths, check logs and diff, and report commands, exit codes, test count/coverage, and known limits; a red gate means BLOCKED with the exact error.
-- **Variants** — swap the placeholders, then add contract/auth checks for APIs, a11y/responsive states for UIs, or exit codes for CLIs.
+- **Design + explicit error handling** — pure core, thin IO, no extra dependency, secrets from env, and auth plus injection checks; typed errors carry a user message plus a logged cause, with timeouts, retries only for idempotent operations, and fail-fast on bad config.
+- **Tests + non-negotiable gate** — unit, integration, and edge/empty/error/permission tests covering each acceptance example, then a clean install, lint, `tsc --noEmit`, tests, and production build must all be green; fix the root cause and rerun, never relax rules or tests.
+- **Verification + proof** — run the app through happy and error paths, check logs and diff, and report commands, exit codes, tests/coverage, assumptions, and known limits; a red gate means BLOCKED with the exact error.
+- **Variants** — swap the placeholders, then add contract/auth checks for APIs, a11y/responsive for UIs, or exit codes/help for CLIs.
